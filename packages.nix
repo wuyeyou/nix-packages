@@ -11,4 +11,5 @@ in {
   gridcraft = pkgs.callPackage ./packages/gridcraft.nix { };
   lyrune = pkgs.callPackage ./packages/lyrune.nix { };
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
+  rime-wanxiang = pkgs.callPackage ./packages/rime-wanxiang.nix { };
 }

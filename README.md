@@ -1,6 +1,6 @@
 # nix-packages
 
-个人维护的公开 Nix Flake 软件包集合，供自己日常使用。软件来自上游官方发布的二进制包，并完成 NixOS 适配。当前只支持 `x86_64-linux`，并自动跟随上游 Release 更新。
+个人维护的公开 Nix Flake 软件包集合，供自己日常使用。软件和输入法数据来自上游官方发行包，并完成 NixOS 适配。当前只支持 `x86_64-linux`，并自动跟随上游 Release 更新。
 
 不同软件发布的安装包后缀，在依赖数量和维护成本上差别很大。为减少这些麻烦并保持较好的可维护性，各软件分别采用更合适的 Deb 或 AppImage，而不是统一成同一种格式。
 
@@ -13,10 +13,11 @@
 | GridCraft | <https://github.com/storytold/gridcraft> | `gridcraft` | Deb |
 | Lyrune | <https://github.com/amtoaer/lyrune> | `lyrune` | Deb |
 | FreshGram | <https://github.com/Snowy-Fluffy/freshGram> | `freshgram` | AppImage |
+| 万象拼音标准版 | <https://github.com/amzxyz/rime-wanxiang> | `rime-wanxiang` | 官方标准版 ZIP |
 
 ## 安装与使用
 
-把代码块的 `包名` 换成上一节表格中的 Flake 包名即可。
+桌面应用示例中的 `包名` 对应上一节表格中的 Flake 包名。万象拼音按下方的 Fcitx5-Rime 配置集成。
 
 ### 直接运行
 
@@ -84,6 +85,26 @@ inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.cherry-studio
 ```
 
 `inputs.nixpkgs.follows` 让这些软件使用系统的 Nixpkgs。不设置 `follows` 时，软件使用本仓库 `flake.lock` 锁定的 Nixpkgs。
+
+### Fcitx5-Rime 集成
+
+`rime-wanxiang` 将官方 `rime-wanxiang-base.zip` 解压到 `share/rime-data`，并将建议默认配置改名为 `wanxiang_suggested_default.yaml`，供用户配置按需引用。OpenCC 词典使用发行包中已编译的版本。
+
+```nix
+{ pkgs, inputs, ... }:
+{
+  i18n.inputMethod.fcitx5.addons = [
+    (pkgs.fcitx5-rime.override {
+      rimeDataPkgs = [
+        pkgs.rime-data
+        inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.rime-wanxiang
+      ];
+    })
+  ];
+}
+```
+
+在 `rimeDataPkgs` 中同时加入提供 `wanxiang-lts-zh-hans.gram` 的语法模型包。在用户的 `default.custom.yaml` 中通过 `__include: wanxiang_suggested_default:/` 引用建议配置，并在 `schema_list` 中启用 `wanxiang`。
 
 ## 自动更新
 
