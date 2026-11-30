@@ -8,7 +8,7 @@ git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
 failed=()
-for package in cherry-studio wordcraft gridcraft lyrune freshgram rime-wanxiang; do
+for package in cherry-studio wordcraft gridcraft lyrune freshgram rime-wanxiang visor; do
   echo "::group::$package"
   candidate=$(mktemp -d "${RUNNER_TEMP:-/tmp}/package-update.${package}.XXXXXX")
   status=0

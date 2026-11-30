@@ -12,4 +12,5 @@ in {
   lyrune = pkgs.callPackage ./packages/lyrune.nix { };
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
   rime-wanxiang = pkgs.callPackage ./packages/rime-wanxiang.nix { };
+  visor = pkgs.callPackage ./packages/visor.nix { };
 }
