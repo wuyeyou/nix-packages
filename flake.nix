@@ -10,7 +10,7 @@
     in {
       packages.${system} = import ./packages.nix { inherit system nixpkgs; };
       devShells.${system}.default = pkgs.mkShell {
-        packages = [ pkgs.nix-update ];
+        packages = [ pkgs.nix-update pkgs.python3 pkgs.fontconfig.bin ];
       };
     };
 }

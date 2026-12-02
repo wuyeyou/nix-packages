@@ -1,6 +1,6 @@
 # nix-packages
 
-个人维护的公开 Nix Flake 软件包集合，供自己日常使用。软件和输入法数据来自上游正式发行版，并完成 NixOS 适配。当前只支持 `x86_64-linux`，并自动跟随上游 Release 更新。
+个人维护的公开 Nix Flake 软件包集合，供自己日常使用。软件、输入法数据和字体来自上游正式发行版或官方附件。当前只支持 `x86_64-linux`。
 
 不同软件发布的安装包后缀，在依赖数量和维护成本上差别很大。为减少这些麻烦并保持较好的可维护性，各软件分别采用更合适的 Deb 或 AppImage，而不是统一成同一种格式。
 
@@ -15,10 +15,11 @@
 | FreshGram | <https://github.com/Snowy-Fluffy/freshGram> | `freshgram` | AppImage |
 | 万象拼音标准版 | <https://github.com/amzxyz/rime-wanxiang> | `rime-wanxiang` | 官方标准版 ZIP |
 | Visor BootManager | <https://github.com/IO-ZetZor/Visor-BootManager> | `visor` | 源码构建 x86_64 EFI 程序 |
+| HarmonyOS Sans VF | [华为官方设计资源](https://developer.huawei.com/consumer/cn/design/resource/) | `harmonyos-sans` | 官方 ZIP |
 
 ## 安装与使用
 
-桌面应用示例中的 `包名` 对应上一节表格中的 Flake 包名。万象拼音和 Visor 的集成方式见下文。
+桌面应用示例中的 `包名` 对应上一节表格中的 Flake 包名。万象拼音、Visor 和 HarmonyOS Sans 的集成方式见下文。
 
 ### 直接运行
 
@@ -115,9 +116,24 @@ nix build github:wuyeyou/nix-packages#visor
 
 产物位于 `result/share/visor/`，包括上游 Makefile 默认 full profile 构建的 `visor_x64.efi`、图标、标志和默认背景。NixOS 可通过 `boot.loader.systemd-boot.extraFiles` 将这些文件和自用 `boot.conf` 一起部署到 ESP 的 `EFI/visor/`。EFI 启动项由系统管理员管理。
 
+### HarmonyOS Sans VF 集成
+
+`harmonyos-sans` 从华为 CDN 获取固定哈希的 ZIP，原样安装拉丁正体和斜体、简体中文、繁体中文及 Naskh 阿拉伯文五款可变字体，并保留随附许可证。字体文件由下载方直接获取。
+
+```nix
+{ pkgs, inputs, ... }:
+{
+  fonts.packages = [
+    inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.harmonyos-sans
+  ];
+}
+```
+
 ## 自动更新
 
-GitHub Actions 每天北京时间 09:37 检查上游 GitHub Releases 中的正式版本（标签 `x.y.z` 或 `vx.y.z`），也可在 Actions 页面手动运行。它会更新版本和必要的哈希，构建成功后提交并推送。每款软件单独检查，一个软件失败不会阻止其他软件的检查。
+GitHub Actions 每天北京时间 09:37 检查上游更新，也可手动运行。GitHub 软件包采用正式 Release 的 `x.y.z` 或 `vx.y.z` 标签。HarmonyOS Sans 从华为设计资源发现附件，以附件日期标示版本，按内容哈希识别同日更新。字体归档、五款可变字体和许可证通过检查后才会尝试构建。下载、文件结构或许可证异常会报告在日志中。
+
+每个包在临时 worktree 中独立检查，日志显示所选版本、资源和结果。单包构建通过并确认只改动其定义后，Actions 单独提交并推送。某个包更新失败时继续检查其余软件包。
 
 这些提交只更新本仓库。把本仓库用作 Flake input 时，具体提交由使用者的 `flake.lock` 锁定；需要自行运行 `nix flake update nix-packages` 才会采用新版本。
 
@@ -126,11 +142,12 @@ GitHub Actions 每天北京时间 09:37 检查上游 GitHub Releases 中的正�
 在仓库目录中更新全部软件，或只更新其中一款：
 
 ```bash
+./update --list
 nix develop -c ./update
-nix develop -c ./update cherry-studio
+nix develop -c ./update harmonyos-sans
 ```
 
-命令选择上游正式发布的常规版本，并更新版本与哈希；只有版本变化时才构建对应输出。它不会提交。失败时可能留下已修改的包定义，提交前检查 `git diff`。
+有包定义变更时才构建对应输出。失败会还原该包更新前的定义。本地更新后可用 `git diff` 审阅变更。
 
 构建但不安装：
 
@@ -142,5 +159,5 @@ nix build --no-link .#cherry-studio
 
 1. 添加 `packages/<名称>.nix`。Deb 包使用 `dpkg` 和 `autoPatchelfHook`，AppImage 使用 `appimageTools`。
 2. 在 `packages.nix` 中增加同名输出。
-3. 把名称加入 `./update` 和 `.github/scripts/update.sh`。
+3. 把名称加入 `./update` 的更新清单。
 4. 在上面的软件表中增加一行。

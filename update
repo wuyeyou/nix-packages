@@ -1,26 +1,68 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+packages=(cherry-studio wordcraft gridcraft lyrune freshgram rime-wanxiang visor harmonyos-sans)
+lock_options=(--no-update-lock-file --no-write-lock-file)
+
+if [[ ${1:-} == --list && $# == 1 ]]; then
+  printf '%s\n' "${packages[@]}"
+  exit
+fi
 if (( $# == 0 )); then
-  set -- cherry-studio wordcraft gridcraft lyrune freshgram rime-wanxiang visor
+  set -- "${packages[@]}"
 fi
 
-for package in "$@"; do
-  case "$package" in
-    cherry-studio|wordcraft|gridcraft|lyrune|freshgram|rime-wanxiang|visor) ;;
-    *) printf 'Unknown package: %s\n' "$package" >&2; exit 2 ;;
-  esac
+update_package() (
+  package=$1
+  file="packages/$package.nix"
+  previous=$(mktemp) || return 1
+  cp -- "$file" "$previous" || { rm -f -- "$previous"; return 1; }
+  trap '
+    if (( $? != 0 )); then
+      cp -- "$previous" "$file"
+    fi
+    rm -f -- "$previous"
+  ' EXIT
 
-  before=$(nix eval --raw --no-update-lock-file --no-write-lock-file ".#$package.version")
-  nix-update --file packages.nix "$package" \
-    --version-regex '^(v?[0-9]+\.[0-9]+\.[0-9]+)$' \
-    --use-github-releases --github-releases-limit 100 \
-    --override-filename "packages/$package.nix"
-  after=$(nix eval --raw --no-update-lock-file --no-write-lock-file ".#$package.version")
-
-  if [[ "$before" == "$after" ]]; then
-    printf '%s: already at %s\n' "$package" "$before"
+  if [[ $package == harmonyos-sans ]]; then
+    python3 .github/scripts/update-harmonyos-sans.py >&2 || return 1
   else
-    nix build --no-link --no-update-lock-file --no-write-lock-file ".#$package"
+    nix-update --file packages.nix "$package" \
+      --version-regex '^(v?[0-9]+\.[0-9]+\.[0-9]+)$' \
+      --use-github-releases --github-releases-limit 100 \
+      --override-filename "$file" >&2 || return 1
+  fi
+
+  version=$(nix eval --raw "${lock_options[@]}" ".#$package" --apply '
+    package:
+    builtins.trace
+      ("Selected " + package.version + " source: "
+        + builtins.concatStringsSep ", " (package.src.urls or [ package.src.url ]))
+      package.version
+  ') || return 1
+  if cmp -s -- "$previous" "$file"; then
+    printf '%s: no update (version %s)\n' "$package" "$version" >&2
+    return 0
+  fi
+
+  nix build --no-link "${lock_options[@]}" ".#$package" >&2 || return 1
+  printf '%s: verified update to %s\n' "$package" "$version" >&2
+  # Returning a version on stdout signals a built update, including same-version changes.
+  printf '%s\n' "$version"
+)
+
+for package in "$@"; do
+  if ! printf '%s\n' "${packages[@]}" | grep -Fxq -- "$package"; then
+    printf 'Unknown package: %s\n' "$package" >&2
+    exit 2
   fi
 done
+
+failed=()
+for package in "$@"; do
+  if ! update_package "$package"; then
+    printf '%s: update failed; original package definition restored\n' "$package" >&2
+    failed+=("$package")
+  fi
+done
+(( ${#failed[@]} == 0 ))

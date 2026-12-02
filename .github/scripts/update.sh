@@ -8,31 +8,28 @@ git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
 failed=()
-for package in cherry-studio wordcraft gridcraft lyrune freshgram rime-wanxiang visor; do
+packages=$(./update --list)
+while IFS= read -r package; do
   echo "::group::$package"
-  candidate=$(mktemp -d "${RUNNER_TEMP:-/tmp}/package-update.${package}.XXXXXX")
   status=0
-  if ! git worktree add --quiet --detach "$candidate" HEAD; then
-    rmdir "$candidate"
+  if ! candidate=$(mktemp -d "${RUNNER_TEMP:-/tmp}/package-update.${package}.XXXXXX"); then
+    status=1
+  elif ! git worktree add --quiet --detach "$candidate" HEAD; then
+    rmdir "$candidate" || :
     status=1
   else
     file="packages/$package.nix"
-    if ! before=$(cd "$candidate" && nix eval --raw --no-update-lock-file --no-write-lock-file ".#$package.version"); then
+    if ! version=$(cd "$candidate" && nix develop --no-update-lock-file --no-write-lock-file -c ./update "$package"); then
       status=1
-    elif ! (cd "$candidate" && nix develop --no-update-lock-file --no-write-lock-file -c ./update "$package"); then
+    elif ! changes=$(git -C "$candidate" status --porcelain --untracked-files=all); then
       status=1
-    elif ! after=$(cd "$candidate" && nix eval --raw --no-update-lock-file --no-write-lock-file ".#$package.version"); then
-      status=1
-    elif [[ "$before" == "$after" ]]; then
-      if [[ -n "$(git -C "$candidate" status --porcelain --untracked-files=all)" ]]; then
-        echo "Unexpected changes without a version update: $package" >&2
+    elif [[ -z "$version" ]]; then
+      if [[ -n "$changes" ]]; then
+        echo "Unexpected changes without a verified update: $package" >&2
         status=1
-      else
-        printf '%s: no update (version %s)\n' "$package" "$before"
       fi
-    elif [[ ! "$after" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
-         [[ "$(git -C "$candidate" status --porcelain --untracked-files=all)" != " M $file" ]]; then
-      echo "Unexpected version or candidate changes: $package" >&2
+    elif [[ "$changes" != " M $file" ]]; then
+      echo "Unexpected candidate changes: $package" >&2
       status=1
     elif ! git -C "$candidate" diff --check -- "$file"; then
       status=1
@@ -41,7 +38,7 @@ for package in cherry-studio wordcraft gridcraft lyrune freshgram rime-wanxiang 
       if ! cp -- "$candidate/$file" "$file" ||
          ! git add -- "$file" ||
          ! git diff --cached --check ||
-         ! git commit -m "$package: update to $after"; then
+         ! git commit -m "$package: update to $version"; then
         git restore --staged --worktree -- "$file"
         status=1
       elif ! git push origin "HEAD:$GITHUB_REF"; then
@@ -59,7 +56,7 @@ for package in cherry-studio wordcraft gridcraft lyrune freshgram rime-wanxiang 
     echo "::error::$package update failed"
     failed+=("$package")
   fi
-done
+done <<< "$packages"
 
 if (( ${#failed[@]} )); then
   printf 'Failed packages: %s\n' "${failed[*]}" >&2

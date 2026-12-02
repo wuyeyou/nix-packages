@@ -4,7 +4,10 @@
   nixpkgs ? (builtins.getFlake (toString ./.)).inputs.nixpkgs,
 }:
 let
-  pkgs = import nixpkgs { inherit system overlays; };
+  pkgs = import nixpkgs {
+    inherit system overlays;
+    config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "harmonyos-sans";
+  };
 in {
   cherry-studio = pkgs.callPackage ./packages/cherry-studio.nix { };
   wordcraft = pkgs.callPackage ./packages/wordcraft.nix { };
@@ -13,4 +16,5 @@ in {
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
   rime-wanxiang = pkgs.callPackage ./packages/rime-wanxiang.nix { };
   visor = pkgs.callPackage ./packages/visor.nix { };
+  harmonyos-sans = pkgs.callPackage ./packages/harmonyos-sans.nix { };
 }
