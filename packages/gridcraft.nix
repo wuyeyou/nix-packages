@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ dpkg autoPatchelfHook ];
   buildInputs = [ libgcc ];
   # Match the Nixpkgs package's libraries loaded by winit, wgpu and rfd.
-  runtimeDependencies = [
+  runtimeDependencies = map lib.getLib [
     dbus libx11 libxcb libxcursor libxi libxkbcommon libxrandr vulkan-loader wayland
   ];
 

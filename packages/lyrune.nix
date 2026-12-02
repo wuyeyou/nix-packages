@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ dpkg autoPatchelfHook ];
   buildInputs = [ libgcc alsa-lib libxcb libxkbcommon ];
   # Graphics and desktop libraries may be opened dynamically.
-  runtimeDependencies = [
+  runtimeDependencies = map lib.getLib [
     dbus fontconfig glib libglvnd libx11 libxcursor libxi libxrandr
     vulkan-loader wayland
   ];

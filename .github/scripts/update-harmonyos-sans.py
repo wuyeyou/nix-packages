@@ -40,11 +40,19 @@ def font_cards(node):
 
 def discover_archive(page):
     # The design resource page renders its cards from embedded Base64 JSON.
-    payload = re.search(r'atob\("([A-Za-z0-9+/=]+)"\)', page)
-    if payload is None:
+    found_json = False
+    urls = set()
+    for match in re.finditer(r"""atob\((['"])([A-Za-z0-9+/=]+)\1\)""", page):
+        try:
+            data = json.loads(base64.b64decode(match[2], validate=True).decode("utf-8"))
+        except ValueError:
+            continue
+        found_json = True
+        for card in font_cards(data):
+            for item in card["Download"]["rawValue"]:
+                urls.add(item["Link"]["href"])
+    if not found_json:
         raise ValueError("Huawei design resource page has no embedded card data")
-    cards = font_cards(json.loads(base64.b64decode(payload[1], validate=True)))
-    urls = {item["Link"]["href"] for card in cards for item in card["Download"]["rawValue"]}
     if len(urls) != 1:
         raise ValueError(f"Expected one HarmonyOS Sans source attachment, found {len(urls)}")
 
