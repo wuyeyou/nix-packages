@@ -6,11 +6,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "wordcraft";
-  version = "0.20.1";
+  version = "0.20.2";
 
   src = fetchurl {
     url = "https://github.com/storytold/wordcraft/releases/download/v${finalAttrs.version}/wordcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-rS3vN/BDvcCTCfEfsl2rrOXhKhXKI9AJG+gu1nF/LEg=";
+    hash = "sha256-816dzgmaXLBIM+b3U1aQAkTfPN+AO7WGAhANuYkWzPU=";
   };
 
   dontUnpack = true;
