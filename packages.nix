@@ -14,6 +14,7 @@ in {
   gridcraft = pkgs.callPackage ./packages/gridcraft.nix { };
   lyrune = pkgs.callPackage ./packages/lyrune.nix { };
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
+  rustdesk = pkgs.callPackage ./packages/rustdesk.nix { };
   rime-wanxiang = pkgs.callPackage ./packages/rime-wanxiang.nix { };
   visor = pkgs.callPackage ./packages/visor.nix { };
   harmonyos-sans = pkgs.callPackage ./packages/harmonyos-sans.nix { };

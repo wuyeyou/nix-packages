@@ -11,6 +11,7 @@
 | GridCraft | [storytold/gridcraft](https://github.com/storytold/gridcraft) | `gridcraft` | 官方 DEB |
 | Lyrune | [amtoaer/lyrune](https://github.com/amtoaer/lyrune) | `lyrune` | 官方 DEB |
 | freshGram | [Snowy-Fluffy/freshGram](https://github.com/Snowy-Fluffy/freshGram) | `freshgram` | 官方 AppImage |
+| RustDesk | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | `rustdesk` | 官方 DEB（含 `libdrmtap`） |
 | 万象拼音标准版 | [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang) | `rime-wanxiang` | 官方标准版 ZIP |
 | Visor BootManager | [IO-ZetZor/Visor-BootManager](https://github.com/IO-ZetZor/Visor-BootManager) | `visor` | 从源码构建 x86_64 EFI 程序 |
 | HarmonyOS Sans VF | [华为官方设计资源](https://developer.huawei.com/consumer/cn/design/resource/) | `harmonyos-sans` | 官方 ZIP |
@@ -73,6 +74,12 @@ sudo nixos-rebuild switch --flake .#nixos
 ```
 
 `follows` 让软件包使用系统锁定的 Nixpkgs。省略它时，软件包使用本仓库的 Nixpkgs 锁。已有配置也可以继续使用 `personal-packages` 等别名，在模块引用和更新命令中使用同一个输入名即可。
+
+### RustDesk 系统服务与 DRM/KMS 捕获
+
+`rustdesk` 打包官方稳定版 DEB，包含 Flutter 前端与 `lib/rustdesk/libdrmtap.so.0`，并通过 `passthru.gstPluginPath` 提供 GStreamer/PipeWire 插件路径。
+
+如需在 NixOS 上以系统服务方式运行无人值守 Wayland / DRM 捕获，除将包加入 `environment.systemPackages` 外，还需在系统配置中配置 `systemd.services.rustdesk`（直接执行 `${rustdesk}/share/rustdesk/rustdesk --service`）、通过 `systemd.tmpfiles.rules` 将 `${rustdesk}/lib/rustdesk/libdrmtap.so.0` 链接到 `/usr/lib/rustdesk/libdrmtap.so.0`（上游 root 服务仅从该绝对路径加载 `libdrmtap`），并在服务环境中启用 `RUSTDESK_DRM_CAPTURE = "Y"` 或在设置中开启 `allow-drm-capture`。
 
 ### Fcitx5-Rime 集成
 
