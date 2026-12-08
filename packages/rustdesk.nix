@@ -42,6 +42,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   dontUnpack = true;
+  dontStrip = true;
+  # Keep autoPatchelf manual so we can append dlopen RUNPATHs only to
+  # librustdesk.so and libdrmtap.so.0; touching Flutter's libapp.so with
+  # patchelf corrupts its embedded Dart AOT VM isolate snapshot.
+  dontAutoPatchelf = true;
   dontWrapGApps = true;
 
   nativeBuildInputs = [
@@ -74,17 +79,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     zlib
   ];
 
-  # Libraries dlopen'd by librustdesk.so (VA-API, appindicator, xdotool) and
-  # libdrmtap.so.0 (EGL/GLES for tiled scanout buffers). Using appendRunpaths
-  # applies them to shared libraries as well as executables, including when the
-  # root service spawns the real binary directly via sudo.
-  appendRunpaths = map (pkg: "${lib.getLib pkg}/lib") [
-    libayatana-appindicator
-    libglvnd
-    libva
-    xdotool
-  ];
-
   installPhase = ''
     runHook preInstall
     dpkg-deb -x "$src" unpacked
@@ -101,6 +95,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   postFixup = ''
+    autoPatchelf "$out"
+
+    # The root service spawns the real binary directly via sudo, so dlopen paths
+    # must live in the calling shared libraries' RUNPATH (not in libapp.so).
+    patchelf --add-rpath ${lib.makeLibraryPath [ libayatana-appindicator libglvnd libva xdotool ]} \
+      "$out/share/rustdesk/lib/librustdesk.so"
+    # EGL/GLES are dlopen'd on demand by libdrmtap to convert tiled AMD scanout buffers.
+    patchelf --add-rpath ${lib.makeLibraryPath [ libglvnd ]} \
+      "$(readlink -f "$out/lib/rustdesk/libdrmtap.so.0")"
+
     # Keep the original executable unwrapped for Flutter asset lookup and
     # --service process discovery; expose the GTK/GStreamer-wrapped entry in bin/.
     makeWrapper "$out/share/rustdesk/rustdesk" "$out/bin/rustdesk" \
