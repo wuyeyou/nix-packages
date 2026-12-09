@@ -34,11 +34,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rustdesk";
-  version = "1.5.4";
+  version = "1.5.5";
 
   src = fetchurl {
     url = "https://github.com/rustdesk/rustdesk/releases/download/${finalAttrs.version}/rustdesk-${finalAttrs.version}-x86_64.deb";
-    hash = "sha256-ohG7wbyQxhP8M309kwMPDpIqN7tsUxJvOjajxnjwppY=";
+    hash = "sha256-NRrYThAELgYRcCh+9TMsn9jSyKQVlkQeof77xFL08m8=";
   };
 
   dontUnpack = true;
