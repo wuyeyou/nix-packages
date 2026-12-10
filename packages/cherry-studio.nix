@@ -2,11 +2,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "cherry-studio";
-  version = "2.2.7";
+  version = "2.2.8";
 
   src = fetchurl {
     url = "https://github.com/CherryHQ/cherry-studio/releases/download/v${finalAttrs.version}/Cherry-Studio-${finalAttrs.version}-linux-x64.AppImage";
-    hash = "sha256-Tjlb7zYdXzzsfcwj28EZJ9ZigHChBfmzVRpcfRCZS8k=";
+    hash = "sha256-13Y6Ec9UW+gkbHR6WZBBayM73gVnkALC4whiGtzUNWo=";
   };
 
   extraInstallCommands = ''
