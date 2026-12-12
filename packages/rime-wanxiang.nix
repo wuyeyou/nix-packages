@@ -2,11 +2,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rime-wanxiang";
-  version = "18.2.4";
+  version = "18.3.0";
 
   src = fetchurl {
     url = "https://github.com/amzxyz/rime-wanxiang/releases/download/v${finalAttrs.version}/rime-wanxiang-base.zip";
-    hash = "sha256-piwsWA00PGeaCHHIQf5/664sqmEs3r6O+1U6/g3QBY0=";
+    hash = "sha256-snIYtfWkF8XxgyTQoC+U6bUaqQaVZMQA9DXgcHf+v5o=";
   };
 
   nativeBuildInputs = [ unzip ];
