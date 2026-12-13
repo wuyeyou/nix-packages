@@ -16,6 +16,7 @@ in {
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
   rustdesk = pkgs.callPackage ./packages/rustdesk.nix { };
   rime-wanxiang = pkgs.callPackage ./packages/rime-wanxiang.nix { };
+  rime-lmdg = pkgs.callPackage ./packages/rime-lmdg.nix { };
   visor = pkgs.callPackage ./packages/visor.nix { };
   harmonyos-sans = pkgs.callPackage ./packages/harmonyos-sans.nix { };
 }

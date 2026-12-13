@@ -13,6 +13,7 @@
 | freshGram | [Snowy-Fluffy/freshGram](https://github.com/Snowy-Fluffy/freshGram) | `freshgram` | 官方 AppImage |
 | RustDesk | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | `rustdesk` | 官方 DEB（含 `libdrmtap`） |
 | 万象拼音标准版 | [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang) | `rime-wanxiang` | 官方标准版 ZIP |
+| 万象语法模型 | [amzxyz/RIME-LMDG](https://github.com/amzxyz/RIME-LMDG)（快照：[OrdChaos/RIME-LMDG.snapshot](https://github.com/OrdChaos/RIME-LMDG.snapshot)） | `rime-lmdg` | 版本化 `.gram` 快照 |
 | Visor BootManager | [IO-ZetZor/Visor-BootManager](https://github.com/IO-ZetZor/Visor-BootManager) | `visor` | 从源码构建 x86_64 EFI 程序 |
 | HarmonyOS Sans VF | [华为官方设计资源](https://developer.huawei.com/consumer/cn/design/resource/) | `harmonyos-sans` | 官方 ZIP |
 
@@ -83,7 +84,7 @@ sudo nixos-rebuild switch --flake .#nixos
 
 ### Fcitx5-Rime 集成
 
-`rime-wanxiang` 提供万象拼音标准版及发行包内预编译的 OpenCC 词典。已有 `fcitx5-rime` 配置时，将下列数据包合入现有 Rime 插件配置。
+`rime-wanxiang` 提供万象拼音标准版及发行包内预编译的 OpenCC 词典，`rime-lmdg` 提供 `amzxyz` 发布的简体中文语法模型 `wanxiang-lts-zh-hans.gram`（CC BY 4.0，通过 `OrdChaos/RIME-LMDG.snapshot` 固定版本化下载源）。已有 `fcitx5-rime` 配置时，将下列数据包合入现有 Rime 插件配置。
 
 ```nix
 { pkgs, inputs, ... }:
@@ -96,6 +97,7 @@ sudo nixos-rebuild switch --flake .#nixos
         rimeDataPkgs = [
           pkgs.rime-data
           inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.rime-wanxiang
+          inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.rime-lmdg
         ];
       })
     ];
@@ -103,7 +105,7 @@ sudo nixos-rebuild switch --flake .#nixos
 }
 ```
 
-万象拼音需要 `wanxiang-lts-zh-hans.gram`。可将提供该文件的模型包加入 `rimeDataPkgs`，或将模型放入 Fcitx5-Rime 用户数据目录（默认是 `~/.local/share/fcitx5/rime/`）。将以下补丁合入该目录的 `default.custom.yaml`，再重新部署 Rime。 [万象语法模型发布页](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)
+将以下补丁合入 Fcitx5-Rime 用户数据目录（默认是 `~/.local/share/fcitx5/rime/`）的 `default.custom.yaml`，再重新部署 Rime。[万象语法模型官方发布页](https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS)
 
 ```yaml
 patch:

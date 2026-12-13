@@ -19,7 +19,7 @@ nix develop -c ./update
 nix build --no-link --no-update-lock-file --no-write-lock-file .#lyrune
 ```
 
-不传包名时检查整份清单。常规包用 `nix-update` 选择 GitHub 正式发行版的 `x.y.z` 或 `vx.y.z` 标签。定义有变更时构建对应包。某个包更新失败时恢复其原定义，再继续检查其余包。日志记录选中的版本、来源和结果。提交前用 `git diff` 审阅改动。 [更新脚本](update)
+不传包名时检查整份清单。常规包用 `nix-update` 选择 GitHub 正式发行版的 `x.y.z` 或 `vx.y.z` 标签；`rime-lmdg` 使用 `^([0-9]{14})$` 匹配 `OrdChaos/RIME-LMDG.snapshot` 的十四位时间戳快照版本。定义有变更时构建对应包。某个包更新失败时恢复其原定义，再继续检查其余包。日志记录选中的版本、来源和结果。提交前用 `git diff` 审阅改动。 [更新脚本](update)
 
 ## GitHub Actions
 
