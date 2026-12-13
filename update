@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-packages=(cherry-studio wordcraft gridcraft lyrune freshgram rustdesk rime-wanxiang rime-lmdg visor harmonyos-sans)
+packages=(cherry-studio wordcraft gridcraft lyrune freshgram rustdesk mihomo rime-wanxiang rime-lmdg visor harmonyos-sans)
 lock_options=(--no-update-lock-file --no-write-lock-file)
 
 if [[ ${1:-} == --list && $# == 1 ]]; then

@@ -1,6 +1,6 @@
 # nix-packages
 
-面向 NixOS 用户的公开社区软件包集合，提供桌面应用、输入法数据、引导器和字体。支持 **`x86_64-linux`**，使用前请确保 Nix 已启用 `nix-command` 和 `flakes`。
+面向 NixOS 用户的公开社区软件包集合，提供桌面应用、网络工具、输入法数据、引导器和字体。支持 **`x86_64-linux`**，使用前请确保 Nix 已启用 `nix-command` 和 `flakes`。
 
 ## 可用软件
 
@@ -12,6 +12,7 @@
 | Lyrune | [amtoaer/lyrune](https://github.com/amtoaer/lyrune) | `lyrune` | 官方 DEB |
 | freshGram | [Snowy-Fluffy/freshGram](https://github.com/Snowy-Fluffy/freshGram) | `freshgram` | 官方 AppImage |
 | RustDesk | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | `rustdesk` | 官方 DEB（含 `libdrmtap`） |
+| Mihomo | [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) | `mihomo` | 官方 `linux-amd64` 二进制（`x86-64-v3`） |
 | 万象拼音标准版 | [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang) | `rime-wanxiang` | 官方标准版 ZIP |
 | 万象语法模型 | [amzxyz/RIME-LMDG](https://github.com/amzxyz/RIME-LMDG)（快照：[OrdChaos/RIME-LMDG.snapshot](https://github.com/OrdChaos/RIME-LMDG.snapshot)） | `rime-lmdg` | 版本化 `.gram` 快照 |
 | Visor BootManager | [IO-ZetZor/Visor-BootManager](https://github.com/IO-ZetZor/Visor-BootManager) | `visor` | 从源码构建 x86_64 EFI 程序 |
@@ -19,7 +20,7 @@
 
 ## 安装与使用
 
-以下以 Lyrune 为例。安装其他桌面应用时，把 `lyrune` 换成表中的 Flake 包名。万象拼音、Visor 和 HarmonyOS Sans 的集成方式见本节下方。
+以下以 Lyrune 为例。安装其他桌面应用时，把 `lyrune` 换成表中的 Flake 包名。Mihomo、万象拼音、Visor 和 HarmonyOS Sans 的集成方式见本节下方。
 
 ### 直接运行
 
@@ -81,6 +82,26 @@ sudo nixos-rebuild switch --flake .#nixos
 `rustdesk` 打包官方稳定版 DEB，包含 Flutter 前端与 `lib/rustdesk/libdrmtap.so.0`，并通过 `passthru.gstPluginPath` 提供 GStreamer/PipeWire 插件路径。
 
 如需在 NixOS 上以系统服务方式运行无人值守 Wayland / DRM 捕获，除将包加入 `environment.systemPackages` 外，还需在系统配置中配置 `systemd.services.rustdesk`（直接执行 `${rustdesk}/share/rustdesk/rustdesk --service`）、通过 `systemd.tmpfiles.rules` 将 `${rustdesk}/lib/rustdesk/libdrmtap.so.0` 链接到 `/usr/lib/rustdesk/libdrmtap.so.0`（上游 root 服务仅从该绝对路径加载 `libdrmtap`），并在服务环境中启用 `RUSTDESK_DRM_CAPTURE = "Y"` 或在设置中开启 `allow-drm-capture`。
+
+### Mihomo 系统服务集成
+
+`mihomo` 直接打包 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 官方 Release 的 `mihomo-linux-amd64-v<版本>.gz` 静态二进制文件，要求 CPU 支持 **`x86-64-v3`** 指令集（`GOAMD64=v3`，如 Intel Haswell / AMD Excavator 及更新架构）。
+
+在 NixOS 中通过原生的 `services.mihomo.package` 切换内核，并将 `config.services.mihomo.package` 加入 `environment.systemPackages`，即可让系统服务与 CLI 共享同一软件包：
+
+```nix
+{ config, pkgs, inputs, ... }:
+{
+  services.mihomo = {
+    enable = true;
+    package = inputs.nix-packages.packages.${pkgs.stdenv.hostPlatform.system}.mihomo;
+    tunMode = true;
+    configFile = "/etc/mihomo/config.yaml";
+  };
+
+  environment.systemPackages = [ config.services.mihomo.package ];
+}
+```
 
 ### Fcitx5-Rime 集成
 

@@ -15,6 +15,7 @@ in {
   lyrune = pkgs.callPackage ./packages/lyrune.nix { };
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
   rustdesk = pkgs.callPackage ./packages/rustdesk.nix { };
+  mihomo = pkgs.callPackage ./packages/mihomo.nix { };
   rime-wanxiang = pkgs.callPackage ./packages/rime-wanxiang.nix { };
   rime-lmdg = pkgs.callPackage ./packages/rime-lmdg.nix { };
   visor = pkgs.callPackage ./packages/visor.nix { };
