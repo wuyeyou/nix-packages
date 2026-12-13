@@ -10,6 +10,7 @@
 | WordCraft | [storytold/wordcraft](https://github.com/storytold/wordcraft) | `wordcraft` | 官方 DEB |
 | GridCraft | [storytold/gridcraft](https://github.com/storytold/gridcraft) | `gridcraft` | 官方 DEB |
 | Lyrune | [amtoaer/lyrune](https://github.com/amtoaer/lyrune) | `lyrune` | 官方 DEB |
+| ArcMD | [Ciao1019/ArcMD](https://github.com/Ciao1019/ArcMD) | `arcmd` | 官方 DEB（MyGo / GTK 4） |
 | freshGram | [Snowy-Fluffy/freshGram](https://github.com/Snowy-Fluffy/freshGram) | `freshgram` | 官方 AppImage |
 | RustDesk | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | `rustdesk` | 官方 DEB（含 `libdrmtap`） |
 | Mihomo | [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) | `mihomo` | 官方 `linux-amd64` 二进制（`x86-64-v3`） |

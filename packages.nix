@@ -13,6 +13,7 @@ in {
   wordcraft = pkgs.callPackage ./packages/wordcraft.nix { };
   gridcraft = pkgs.callPackage ./packages/gridcraft.nix { };
   lyrune = pkgs.callPackage ./packages/lyrune.nix { };
+  arcmd = pkgs.callPackage ./packages/arcmd.nix { };
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
   rustdesk = pkgs.callPackage ./packages/rustdesk.nix { };
   mihomo = pkgs.callPackage ./packages/mihomo.nix { };
