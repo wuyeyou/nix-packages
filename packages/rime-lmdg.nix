@@ -6,7 +6,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rime-lmdg";
-  version = "20261208210910";
+  version = "20261213225531";
 
   # Official Wanxiang grammar model by amzxyz (CC BY 4.0):
   # https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS
@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # https://github.com/OrdChaos/RIME-LMDG.snapshot
   src = fetchurl {
     url = "https://github.com/OrdChaos/RIME-LMDG.snapshot/releases/download/${finalAttrs.version}/wanxiang-lts-zh-hans.gram";
-    hash = "sha256-ne6fkTXkbdlTz9TSM9Vm2DnyRHc4UD1gRyEbIxPvi/Y=";
+    hash = "sha256-j68GaYigD90x4NgPIx4LjbjqePNBKzIUxwD9PrtTrw4=";
   };
 
   dontUnpack = true;
