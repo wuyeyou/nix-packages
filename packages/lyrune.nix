@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lyrune";
-  version = "1.9.1";
+  version = "1.10.0";
 
   src = fetchurl {
     url = "https://github.com/amtoaer/lyrune/releases/download/v${finalAttrs.version}/lyrune-v${finalAttrs.version}-linux-amd64.deb";
-    hash = "sha256-UrGj9CQSOJ7G6xeIjD5iX8OPZfwfb158UekSD+fT/eA=";
+    hash = "sha256-I3UcHT0nSaY3oOLgXIlVl2iVX1zi2dbtLD4+UJW+Ydo=";
   };
 
   dontUnpack = true;
