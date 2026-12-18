@@ -1,5 +1,5 @@
 {
-  lib, stdenvNoCC, fetchurl, dpkg, autoPatchelfHook, libgcc,
+  lib, stdenvNoCC, fetchurl, autoPatchelfHook, libgcc,
   dbus, libx11, libxcb, libxcursor, libxi, libxkbcommon, libxrandr,
   vulkan-loader, wayland,
 }:
@@ -9,12 +9,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   version = "0.21.0";
 
   src = fetchurl {
-    url = "https://github.com/storytold/wordcraft/releases/download/v${finalAttrs.version}/wordcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-E5zGVudfsaTJRd7OKXh30MJMCROPWOWKBDGWX/S3s1Y=";
+    url = "https://github.com/storytold/wordcraft/releases/download/v${finalAttrs.version}/wordcraft-${finalAttrs.version}-linux-x86_64.tar.gz";
+    hash = "sha256-wlKKkqGO7Te9GUOTI8+G+2fQUIi1ye+SWlEFwum13ec=";
   };
 
-  dontUnpack = true;
-  nativeBuildInputs = [ dpkg autoPatchelfHook ];
+  nativeBuildInputs = [ autoPatchelfHook ];
   buildInputs = [ libgcc ];
   # Match the Nixpkgs package's libraries loaded by winit, wgpu and rfd.
   runtimeDependencies = map lib.getLib [
@@ -23,9 +22,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   installPhase = ''
     runHook preInstall
-    dpkg-deb -x "$src" unpacked
     mkdir -p "$out"
-    cp -r unpacked/usr/. "$out/"
+    cp -r bin share "$out/"
     runHook postInstall
   '';
 

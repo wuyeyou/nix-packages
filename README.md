@@ -7,8 +7,9 @@
 | 软件 | 上游 | Flake 包名 | 打包方式 |
 | --- | --- | --- | --- |
 | Cherry Studio | [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | `cherry-studio` | 官方 AppImage |
-| WordCraft | [storytold/wordcraft](https://github.com/storytold/wordcraft) | `wordcraft` | 官方 DEB |
-| GridCraft | [storytold/gridcraft](https://github.com/storytold/gridcraft) | `gridcraft` | 官方 DEB |
+| WordCraft | [storytold/wordcraft](https://github.com/storytold/wordcraft) | `wordcraft` | 官方 TAR.GZ |
+| GridCraft | [storytold/gridcraft](https://github.com/storytold/gridcraft) | `gridcraft` | 官方 TAR.GZ |
+| DeckCraft | [storytold/deckcraft](https://github.com/storytold/deckcraft) | `deckcraft` | 官方 TAR.GZ |
 | Lyrune | [amtoaer/lyrune](https://github.com/amtoaer/lyrune) | `lyrune` | 官方 DEB |
 | ArcMD | [Ciao1019/ArcMD](https://github.com/Ciao1019/ArcMD) | `arcmd` | 官方 DEB（MyGo / GTK 4） |
 | freshGram | [Snowy-Fluffy/freshGram](https://github.com/Snowy-Fluffy/freshGram) | `freshgram` | 官方 AppImage |

@@ -1,5 +1,5 @@
 {
-  lib, stdenvNoCC, fetchurl, dpkg, autoPatchelfHook, libgcc,
+  lib, stdenvNoCC, fetchurl, autoPatchelfHook, libgcc,
   dbus, libx11, libxcb, libxcursor, libxi, libxkbcommon, libxrandr,
   vulkan-loader, wayland,
 }:
@@ -9,12 +9,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   version = "0.20.0";
 
   src = fetchurl {
-    url = "https://github.com/storytold/gridcraft/releases/download/v${finalAttrs.version}/gridcraft-${finalAttrs.version}-linux-x86_64.deb";
-    hash = "sha256-0e9GQ5k6dwxTu5uIRVDdmRx5un6PQRdHULh2nGwGKVg=";
+    url = "https://github.com/storytold/gridcraft/releases/download/v${finalAttrs.version}/gridcraft-${finalAttrs.version}-linux-x86_64.tar.gz";
+    hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU=";
   };
 
-  dontUnpack = true;
-  nativeBuildInputs = [ dpkg autoPatchelfHook ];
+  nativeBuildInputs = [ autoPatchelfHook ];
   buildInputs = [ libgcc ];
   # Match the Nixpkgs package's libraries loaded by winit, wgpu and rfd.
   runtimeDependencies = map lib.getLib [
@@ -23,9 +22,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   installPhase = ''
     runHook preInstall
-    dpkg-deb -x "$src" unpacked
     mkdir -p "$out"
-    cp -r unpacked/usr/. "$out/"
+    cp -r bin share "$out/"
     runHook postInstall
   '';
 

@@ -12,6 +12,7 @@ in {
   cherry-studio = pkgs.callPackage ./packages/cherry-studio.nix { };
   wordcraft = pkgs.callPackage ./packages/wordcraft.nix { };
   gridcraft = pkgs.callPackage ./packages/gridcraft.nix { };
+  deckcraft = pkgs.callPackage ./packages/deckcraft.nix { };
   lyrune = pkgs.callPackage ./packages/lyrune.nix { };
   arcmd = pkgs.callPackage ./packages/arcmd.nix { };
   freshgram = pkgs.callPackage ./packages/freshgram.nix { };
