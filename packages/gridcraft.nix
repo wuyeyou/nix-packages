@@ -1,5 +1,5 @@
 {
-  lib, stdenvNoCC, fetchurl, autoPatchelfHook, libgcc,
+  lib, stdenvNoCC, fetchurl, autoPatchelfHook, desktop-file-utils, libgcc,
   dbus, libx11, libxcb, libxcursor, libxi, libxkbcommon, libxrandr,
   vulkan-loader, wayland,
 }:
@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU=";
   };
 
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [ autoPatchelfHook desktop-file-utils ];
   buildInputs = [ libgcc ];
   # Match the Nixpkgs package's libraries loaded by winit, wgpu and rfd.
   runtimeDependencies = map lib.getLib [
@@ -24,6 +24,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p "$out"
     cp -r bin share "$out/"
+    # GridCraft imports legacy XLS files, omitted from the upstream desktop entry.
+    desktop-file-edit --add-mime-type=application/vnd.ms-excel \
+      "$out/share/applications/ai.storyteller.gridcraft.desktop"
     runHook postInstall
   '';
 
