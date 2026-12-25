@@ -14,6 +14,7 @@
 | Lyrune | [amtoaer/lyrune](https://github.com/amtoaer/lyrune) | `lyrune` | 官方 DEB |
 | ArcMD | [Ciao1019/ArcMD](https://github.com/Ciao1019/ArcMD) | `arcmd` | 官方 DEB（MyGo / GTK 4） |
 | freshGram | [Snowy-Fluffy/freshGram](https://github.com/Snowy-Fluffy/freshGram) | `freshgram` | 官方 AppImage |
+| AstraGram | [Kindness-Net/AstraGram-Desktop](https://github.com/Kindness-Net/AstraGram-Desktop) | `astragram` | 官方 Linux x64 ZIP，保留 WidgetHelper，由 Nix 管理更新 |
 | RustDesk | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | `rustdesk` | 官方 DEB（含 `libdrmtap`） |
 | Mihomo | [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) | `mihomo` | 官方 `linux-amd64` 二进制（`x86-64-v3`） |
 | 万象拼音标准版 | [amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang) | `rime-wanxiang` | 官方标准版 ZIP |
