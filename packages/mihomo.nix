@@ -6,11 +6,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mihomo";
-  version = "1.19.35";
+  version = "1.19.36";
 
   src = fetchurl {
     url = "https://github.com/MetaCubeX/mihomo/releases/download/v${finalAttrs.version}/mihomo-linux-amd64-v${finalAttrs.version}.gz";
-    hash = "sha256-EjC6M/d/naOnlYOk66rPEsT7YYhKTp8XjpbO0/aF9yo=";
+    hash = "sha256-BbPWDM/YKM5i9bcOHiTxW45M2jEuR5XYJ3XtPODA/88=";
   };
 
   dontUnpack = true;
