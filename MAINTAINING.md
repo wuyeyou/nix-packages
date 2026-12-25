@@ -19,7 +19,7 @@ nix develop -c ./update
 nix build --no-link --no-update-lock-file --no-write-lock-file .#lyrune
 ```
 
-不传包名时检查整份清单。常规包用 `nix-update` 选择 GitHub 正式发行版的 `x.y.z` 或 `vx.y.z` 标签；`astragram` 仅匹配四段式正式标签 `vX.Y.Z.W`，排除 Beta；`rime-lmdg` 使用 `^([0-9]{14})$` 匹配 `OrdChaos/RIME-LMDG.snapshot` 的十四位时间戳快照版本。定义有变更时构建对应包。某个包更新失败时恢复其原定义，再继续检查其余包。日志记录选中的版本、来源和结果。提交前用 `git diff` 审阅改动。 [更新脚本](update)
+不传包名时检查整份清单。常规包用 `nix-update` 选择 GitHub 正式发行版的 `x.y.z` 或 `vx.y.z` 标签；`rime-lmdg` 使用 `^([0-9]{14})$` 匹配 `OrdChaos/RIME-LMDG.snapshot` 的十四位时间戳快照版本。定义有变更时构建对应包。某个包更新失败时恢复其原定义，再继续检查其余包。日志记录选中的版本、来源和结果。提交前用 `git diff` 审阅改动。 [更新脚本](update)
 
 ## GitHub Actions
 
@@ -32,9 +32,3 @@ nix build --no-link --no-update-lock-file --no-write-lock-file .#lyrune
 候选附件发生变化时，脚本检查 ZIP 完整性、五款字体的家族和可变属性以及随附许可证的哈希。校验与单包构建通过后才会自动提交。发现来源、下载、文件结构、字体或许可异常时，查看日志并保留现有定义。许可证变更需核对新条款后再更新校验值。
 
 官方许可要求保留版权声明和许可证，禁止修改字体或单独再分发、销售字体。字体 ZIP、TTF 和独立字体 NAR 不得上传到公开仓库、构建产物或二进制缓存。许可原文随包安装在 `share/doc/harmonyos-sans/LICENSE-update.txt`。 [字体包定义](packages/harmonyos-sans.nix)
-
-## AstraGram
-
-[包定义](packages/astragram.nix) 保留 `TelegramHelpers/TelegramWidgetHelper` 的相对路径，通过 `externalupdater.d/nix` 登记主程序绝对路径，省略内置 Updater。Wayland 启动依赖 `XKB_CONFIG_ROOT`。ZIP 不带桌面图标，品牌变更时单独更新图标的源码提交和哈希。
-
-应用沿用 AyuGram 的桌面 ID。与 freshGram 共存时，可在首次启动前将 `~/.local/share/AstraGramDesktop/tdata/experimental_options.json` 中的 `skip-url-scheme-register` 设为 `true`，避免首次启动或升级时抢占已有协议关联。保留其他选项。

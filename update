@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-packages=(cherry-studio obsidian wordcraft gridcraft deckcraft lyrune arcmd freshgram astragram rustdesk mihomo rime-wanxiang rime-lmdg visor harmonyos-sans)
+packages=(cherry-studio obsidian wordcraft gridcraft deckcraft lyrune arcmd freshgram rustdesk mihomo rime-wanxiang rime-lmdg visor harmonyos-sans)
 lock_options=(--no-update-lock-file --no-write-lock-file)
 
 if [[ ${1:-} == --list && $# == 1 ]]; then
@@ -28,9 +28,7 @@ update_package() (
     python3 .github/scripts/update-harmonyos-sans.py >&2 || return 1
   else
     version_regex='^(v?[0-9]+\.[0-9]+\.[0-9]+)$'
-    if [[ $package == astragram ]]; then
-      version_regex='^(v[0-9]+(?:\.[0-9]+){3})$'
-    elif [[ $package == rime-lmdg ]]; then
+    if [[ $package == rime-lmdg ]]; then
       version_regex='^([0-9]{14})$'
     fi
     nix-update --file packages.nix "$package" \
