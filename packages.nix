@@ -6,10 +6,11 @@
 let
   pkgs = import nixpkgs {
     inherit system overlays;
-    config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "harmonyos-sans";
+    config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "harmonyos-sans" "obsidian" ];
   };
 in {
   cherry-studio = pkgs.callPackage ./packages/cherry-studio.nix { };
+  obsidian = pkgs.callPackage ./packages/obsidian.nix { };
   wordcraft = pkgs.callPackage ./packages/wordcraft.nix { };
   gridcraft = pkgs.callPackage ./packages/gridcraft.nix { };
   deckcraft = pkgs.callPackage ./packages/deckcraft.nix { };

@@ -7,6 +7,7 @@
 | 软件 | 上游 | Flake 包名 | 打包方式 |
 | --- | --- | --- | --- |
 | Cherry Studio | [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | `cherry-studio` | 官方 AppImage |
+| Obsidian | [obsidianmd/obsidian-releases](https://github.com/obsidianmd/obsidian-releases) | `obsidian` | 官方 .deb，保留内置 Electron、CLI 和桌面资源 |
 | WordCraft | [storytold/wordcraft](https://github.com/storytold/wordcraft) | `wordcraft` | 官方 TAR.GZ |
 | GridCraft | [storytold/gridcraft](https://github.com/storytold/gridcraft) | `gridcraft` | 官方 TAR.GZ |
 | DeckCraft | [storytold/deckcraft](https://github.com/storytold/deckcraft) | `deckcraft` | 官方 TAR.GZ |
