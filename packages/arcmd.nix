@@ -32,11 +32,11 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "arcmd";
-  version = "1.0.2";
+  version = "1.0.3";
 
   src = fetchurl {
     url = "https://github.com/Ciao1019/ArcMD/releases/download/v${finalAttrs.version}/arcmd_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-JadjkAQL7NJwDMd90MP5KstS1AYvkfyVTFKcC8aPHIw=";
+    hash = "sha256-vnMwxNr8FCNSG3PEcv1c29cjlyz/lL9OFgu3jz1nx9g=";
   };
 
   dontUnpack = true;
