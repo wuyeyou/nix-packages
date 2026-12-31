@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "visor";
-  version = "1.6.4";
+  version = "1.6.5";
 
   src = fetchFromGitHub {
     owner = "IO-ZetZor";
     repo = "Visor-BootManager";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tg36UzHv8EilphE2IKUOHSqVzRhODsAiKtZWiY2g3XI=";
+    hash = "sha256-dVtk2ObSknveIu+xvkZK6KEwIs9VSu0IppnEApq9PyI=";
   };
 
   hardeningDisable = [ "all" ];
